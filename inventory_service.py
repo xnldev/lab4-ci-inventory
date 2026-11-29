@@ -1,4 +1,3 @@
-"""Inventory Management API for Docker container."""
 from flask import Flask, jsonify, request
 from inventory import OrganizationInventory
 

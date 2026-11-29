@@ -1,4 +1,3 @@
-"""Unit tests with mocking for isolated verification"""
 import unittest
 from unittest.mock import patch, mock_open, MagicMock
 import requests
@@ -10,7 +9,6 @@ class TestAuditServiceWithMocks(unittest.TestCase):
 
     @patch("requests.get")
     def test_check_low_stock_success(self, mock_get):
-        # fake response from inventory service
         fake_response = MagicMock()
         fake_response.status_code = 200
         fake_response.json.return_value = {
@@ -32,13 +30,11 @@ class TestAuditServiceWithMocks(unittest.TestCase):
     # network failure sim
     @patch("requests.get")
     def test_check_low_stock_network_failure(self, mock_get):
-        # simulate a network timeout
         mock_get.side_effect = requests.exceptions.ConnectionError("Service Unavailable")
 
         with self.assertRaises(requests.exceptions.ConnectionError):
             self.service.check_low_stock(threshold=5)
 
-    # HTTP error status 500 raises RuntimeError
     @patch("requests.get")
     def test_check_low_stock_server_error(self, mock_get):
         fake_response = MagicMock()
@@ -66,7 +62,6 @@ class TestAuditServiceWithMocks(unittest.TestCase):
         handle = m_open()
         self.assertTrue(handle.write.called)
 
-    # full workflow isolating both network and file operations
     @patch("builtins.open", new_callable=mock_open)
     @patch("requests.get")
     def test_run_audit_and_export_full_mock(self, mock_get, mock_file):

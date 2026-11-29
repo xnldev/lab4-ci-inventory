@@ -22,7 +22,7 @@ pipeline {
             agent {
                 docker {
                     image 'python:3.11-alpine'
-                    args '-u root'
+                    args '-u root --network host'
                 }
             }
             steps {
@@ -45,7 +45,7 @@ pipeline {
         stage('Build Docker Image') {
             agent any
             steps {
-                sh "docker build -t inventory-ci:${env.BUILD_NUMBER} ."
+                sh "docker build --network=host -t inventory-ci:${env.BUILD_NUMBER} ."
             }
         }
     }

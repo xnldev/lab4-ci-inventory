@@ -11,7 +11,6 @@ class TestOrganizationInventory(unittest.TestCase):
     # pos test 
     # initial stock and total value
     def test_calculate_total_value(self):
-        # 10 * 1200 + 25 * 150 = 12000 + 3750 = 15750
         self.assertEqual(self.inv.calculate_total_value(), 15750.0)
 
     # pos test

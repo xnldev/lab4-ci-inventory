@@ -20,7 +20,6 @@ class OrganizationInventory:
         self.organization_name = organization_name
         self.resources: dict[str, Resource] = {}
 
-    # add new resource
     def add_resource(self, resource_id: str, name: str, category: str, quantity: int, unit_price: float) -> Resource:
         if resource_id in self.resources:
             raise ValueError(f"resource with ID '{resource_id}' already exists")
@@ -29,7 +28,6 @@ class OrganizationInventory:
         self.resources[resource_id] = res
         return res
 
-    # update stock quantity
     def update_quantity(self, resource_id: str, delta: int) -> int:
         if resource_id not in self.resources:
             raise KeyError(f"resource '{resource_id}' not found")
@@ -41,15 +39,12 @@ class OrganizationInventory:
         current.quantity += delta
         return current.quantity
 
-    # calc total inv value
     def calculate_total_value(self) -> float:
         return sum(res.total_price() for res in self.resources.values())
 
-    # filter resources by category
     def get_by_category(self, category: str) -> list[Resource]:
         return [res for res in self.resources.values() if res.category.lower() == category.lower()]
 
-    # remove resource
     def decommission_resource(self, resource_id: str) -> Resource:
         if resource_id not in self.resources:
             raise KeyError(f"Resource '{resource_id}' not found")
