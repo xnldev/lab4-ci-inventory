@@ -42,10 +42,20 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build & Push Docker Image') {
             agent any
             steps {
-                sh "docker build --network=host -t inventory-ci:${env.BUILD_NUMBER} ."
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+                    sh 'docker build --network=host -t "$DOCKER_USER/lab4-ci-inventory:${BUILD_NUMBER}" -t "$DOCKER_USER/lab4-ci-inventory:latest" .'
+                    sh 'docker push "$DOCKER_USER/lab4-ci-inventory:${BUILD_NUMBER}"'
+                    sh 'docker push "$DOCKER_USER/lab4-ci-inventory:latest"'
+                    sh 'docker logout'
+                }
             }
         }
     }
